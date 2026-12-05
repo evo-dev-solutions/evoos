@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="blue" data-wallpaper="1">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title data-i18n="meta.title">EvoOS — a desktop in your browser</title>
+    <meta
+      name="description"
+      data-i18n-attr="content:meta.description"
+      content="A complete desktop environment in one tab: windows, a virtual file system that survives reloads, a shell, an editor with sandboxed JavaScript, and more. Nothing leaves your browser."
+    />
+    <meta name="theme-color" content="#0f172a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="EvoOS — a desktop in your browser" />
+    <meta
+      property="og:description"
+      content="Windows, files, a shell and sandboxed JavaScript in one browser tab. No server, no tracking."
+    />
+    <meta property="og:image" content="https://evo-dev-solutions.netlify.app/evoos/social-card.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="assets/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#desktop" data-i18n="skip">Skip to the desktop</a>
+    <div id="boot" class="boot" role="status"><span data-i18n="boot.text">Starting EvoOS…</span></div>
+    <main id="desktop" class="desktop" data-i18n-attr="aria-label:desktop.label" aria-label="Desktop">
+      <div id="icons" class="icons"></div>
+      <div id="windows" class="windows"></div>
+    </main>
+    <div
+      id="startmenu"
+      class="startmenu"
+      role="menu"
+      hidden
+      data-i18n-attr="aria-label:start.title"
+      aria-label="Applications"
+    ></div>
+    <footer class="taskbar" data-i18n-attr="aria-label:taskbar.label" aria-label="Taskbar">
+      <button id="start" class="startbtn" type="button" aria-haspopup="menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="8" height="8" rx="2" />
+          <rect x="13" y="3" width="8" height="8" rx="2" />
+          <rect x="3" y="13" width="8" height="8" rx="2" />
+          <rect x="13" y="13" width="8" height="8" rx="2" />
+        </svg>
+        <span data-i18n="start">Start</span>
+      </button>
+      <div id="tasks" class="tasks"></div>
+      <div class="tray">
+        <a class="srclink" href="https://github.com/evo-dev-solutions/evoos" target="_blank" rel="noopener" data-i18n="nav.source"
+          >Source ↗</a
+        >
+        <button
+          id="lang"
+          class="btn small"
+          type="button"
+          data-i18n-attr="aria-label:lang.label;title:lang.title"
+          aria-label="Passer en français"
+          title="Français"
+        >
+          FR
+        </button>
+        <time id="clock" class="clock"></time>
+      </div>
+    </footer>
+    <div id="modal-layer"></div>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+  </body>
+</html>
