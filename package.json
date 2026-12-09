@@ -9,7 +9,7 @@
     "type": "git",
     "url": "https://github.com/evo-dev-solutions/evoos.git"
   },
-  "homepage": "https://evo-dev-solutions.netlify.app/evoos/",
+  "homepage": "https://evo-dev-solutions.github.io/evoos/",
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/build.mjs --watch",

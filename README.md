@@ -9,7 +9,7 @@
 
 > EvoOS is a simulation for learning and for fun. It is not a real operating system.
 
-Live demo: <https://evo-dev-solutions.netlify.app/evoos/> (English by default, French via the **FR** button or `?lang=fr`).
+Live demo: <https://evo-dev-solutions.github.io/evoos/> (English by default, French via the **FR** button or `?lang=fr`).
 
 ![EvoOS desktop with a terminal and the editor running JavaScript](docs/screenshots/desktop.png)
 
