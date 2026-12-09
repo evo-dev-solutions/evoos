@@ -38,7 +38,7 @@ npm run test:e2e     # browser tests (Playwright; set CHROME_PATH to use a local
 npm run check        # typecheck, lint, unit tests, build, e2e
 ```
 
-Serve `dist/` with any static server. The `_headers` file is written for Netlify and is also used by the e2e harness, so the sandbox CSP is tested for real.
+Serve `dist/` with any static server. The `_headers` file is kept for hosts that read it (GitHub Pages ignores it) and is used by the e2e harness, so the sandbox CSP is tested for real.
 
 ## Architecture
 

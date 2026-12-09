@@ -15,7 +15,7 @@ const TYPES: Record<string, string> = {
   '.jpg': 'image/jpeg',
 };
 
-/** Applies dist/_headers like Netlify does, so the sandbox CSP is really enforced in the browser under test. */
+/** Applies dist/_headers like a header-aware static host, so the sandbox CSP is really enforced in the browser under test. */
 function headersFor(path: string): Record<string, string> {
   const out: Record<string, string> = {};
   const file = join(DIST, '_headers');
