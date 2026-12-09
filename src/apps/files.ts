@@ -47,7 +47,7 @@ export function filesApp(sys: Sys, start?: string) {
   function render() {
     path.value = cwd;
     list.textContent = '';
-    let entries: ReturnType<typeof sys.fs.readdir> = [];
+    let entries: ReturnType<typeof sys.fs.readdir>;
     try {
       entries = sys.fs.readdir(cwd);
     } catch {

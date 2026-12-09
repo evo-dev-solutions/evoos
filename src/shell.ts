@@ -1,5 +1,5 @@
 // A small POSIX-flavoured shell over the virtual filesystem: pipes, redirects, &&, ;, globs, variables, history.
-import { FsError, HOME, VFS, basename, dirname, extname, formatSize, join, normalize } from './fs';
+import { FsError, HOME, type VFS, basename, dirname, extname, formatSize, join, normalize } from './fs';
 import { evaluate, formatResult } from './calc';
 
 export interface Host {
@@ -91,7 +91,7 @@ export function tokenize(line: string): Tok[] {
 }
 
 function expandVars(s: string, ctx: Ctx): string {
-  return s.replace(/\$\{?(\w+)\}?/g, (_, k: string) => (k === 'PWD' ? ctx.cwd : (ctx.env[k] ?? ''))).replace(/\u0000/g, '$');
+  return s.replace(/\$\{?(\w+)\}?/g, (_, k: string) => (k === 'PWD' ? ctx.cwd : (ctx.env[k] ?? ''))).replace(/\u0000/g, '$'); // eslint-disable-line no-control-regex -- NUL is the placeholder for an escaped $;
 }
 
 function globToRe(g: string): RegExp {

@@ -77,11 +77,20 @@ async function main(): Promise<void> {
     if (!menu.hidden && !(e.target as HTMLElement).closest('#startmenu, #start')) closeMenu();
   });
   menu.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') (closeMenu(), startBtn.focus());
+    if (e.key === 'Escape') {
+      closeMenu();
+      startBtn.focus();
+    }
     const items = [...menu.querySelectorAll<HTMLElement>('button')];
     const i = items.indexOf(document.activeElement as HTMLElement);
-    if (e.key === 'ArrowDown') (e.preventDefault(), items[(i + 1) % items.length]?.focus());
-    if (e.key === 'ArrowUp') (e.preventDefault(), items[(i - 1 + items.length) % items.length]?.focus());
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      items[(i + 1) % items.length]?.focus();
+    }
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      items[(i - 1 + items.length) % items.length]?.focus();
+    }
   });
 
   // Task buttons
@@ -128,9 +137,16 @@ async function main(): Promise<void> {
   // Keyboard shortcuts
   document.addEventListener('keydown', (e) => {
     if (!e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') (e.preventDefault(), sys.wm.cycle(e.key === 'ArrowRight' ? 1 : -1));
-    else if (e.key.toLowerCase() === 'w') (e.preventDefault(), sys.wm.closeFocused());
-    else if (e.key.toLowerCase() === 't') (e.preventDefault(), sys.open('terminal'));
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      sys.wm.cycle(e.key === 'ArrowRight' ? 1 : -1);
+    } else if (e.key.toLowerCase() === 'w') {
+      e.preventDefault();
+      sys.wm.closeFocused();
+    } else if (e.key.toLowerCase() === 't') {
+      e.preventDefault();
+      sys.open('terminal');
+    }
   });
 
   // First run

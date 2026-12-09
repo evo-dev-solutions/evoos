@@ -66,18 +66,28 @@ export function evaluate(src: string): number {
   const expr = (): number => {
     let v = term();
     for (;;) {
-      if (isOp('+')) (p++, (v += term()));
-      else if (isOp('-')) (p++, (v -= term()));
-      else return v;
+      if (isOp('+')) {
+        p++;
+        v += term();
+      } else if (isOp('-')) {
+        p++;
+        v -= term();
+      } else return v;
     }
   };
   const term = (): number => {
     let v = unary();
     for (;;) {
-      if (isOp('*')) (p++, (v *= unary()));
-      else if (isOp('/')) (p++, (v /= unary()));
-      else if (isOp('%')) (p++, (v %= unary()));
-      else return v;
+      if (isOp('*')) {
+        p++;
+        v *= unary();
+      } else if (isOp('/')) {
+        p++;
+        v /= unary();
+      } else if (isOp('%')) {
+        p++;
+        v %= unary();
+      } else return v;
     }
   };
   const unary = (): number => {

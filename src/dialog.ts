@@ -28,8 +28,13 @@ function modal<T>(build: (close: (v: T) => void) => { body: HTMLElement; focus?:
         if (!f.length) return;
         const first = f[0] as HTMLElement;
         const last = f[f.length - 1] as HTMLElement;
-        if (e.shiftKey && document.activeElement === first) (e.preventDefault(), last.focus());
-        else if (!e.shiftKey && document.activeElement === last) (e.preventDefault(), first.focus());
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     });
     overlay.addEventListener('pointerdown', (e) => {
